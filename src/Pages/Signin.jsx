@@ -13,14 +13,31 @@ function Signin() {
     role: "admin",
   });
 
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState({
+    fullname: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+
   const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
-    const savedData = localStorage.getItem("signinData");
+    const localData = localStorage.getItem("signinData");
+    const sessionData = sessionStorage.getItem("signinData");
 
-    if (savedData) {
-      const data = JSON.parse(savedData);
+    if (localData) {
+      const data = JSON.parse(localData);
+
+      setFormData({
+        fullname: data.fullname || "",
+        email: data.email || "",
+        password: data.password || "",
+        confirmPassword: data.password || "",
+        role: data.role || "admin",
+      });
+    } else if (sessionData) {
+      const data = JSON.parse(sessionData);
 
       setFormData({
         fullname: data.fullname || "",
@@ -33,10 +50,12 @@ function Signin() {
   }, []);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   const handleSubmit = (e) => {
@@ -46,16 +65,17 @@ function Signin() {
 
     const namePattern = /^[A-Za-z ]{3,30}$/;
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const passwordPattern = /^(?=.*[A-Z])(?=.*[0-9]).{6,}$/;
+    const passwordPattern =
+      /^(?=.*[A-Z])(?=.*[0-9]).{6,}$/;
 
-    if (!formData.fullname) {
+    if (!formData.fullname.trim()) {
       newErrors.fullname = "Full Name is required";
     } else if (!namePattern.test(formData.fullname)) {
       newErrors.fullname =
         "Only letters allowed (3-30 characters)";
     }
 
-    if (!formData.email) {
+    if (!formData.email.trim()) {
       newErrors.email = "Email is required";
     } else if (!emailPattern.test(formData.email)) {
       newErrors.email = "Enter valid email address";
@@ -93,8 +113,13 @@ function Signin() {
         JSON.stringify(userData)
       );
 
+      sessionStorage.setItem(
+        "signinData",
+        JSON.stringify(userData)
+      );
+
       setSuccessMessage(
-        "Signin Successful... Redirecting to Login"
+        "Signup Successful... Redirecting to Login..."
       );
 
       setTimeout(() => {
@@ -107,10 +132,10 @@ function Signin() {
     <div className="container">
 
       <div className="logo-image">
-        <h1>MedCare Signin</h1>
+        <h1>MedCare Signup</h1>
 
         <img
-          src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png"
+          src="/logo.png"
           alt="logo"
         />
       </div>
@@ -127,9 +152,15 @@ function Signin() {
           <option value="doctor">Doctor</option>
           <option value="patient">Patient</option>
           <option value="labstaff">Lab Staff</option>
-          <option value="pharmacystaff">Pharmacy Staff</option>
-          <option value="receptionstaff">Reception Staff</option>
-          <option value="billingstaff">Billing Staff</option>
+          <option value="pharmacystaff">
+            Pharmacy Staff
+          </option>
+          <option value="receptionstaff">
+            Reception Staff
+          </option>
+          <option value="billingstaff">
+            Billing Staff
+          </option>
           <option value="nurse">Nurse</option>
         </select>
       </div>
@@ -145,7 +176,10 @@ function Signin() {
             value={formData.fullname}
             onChange={handleChange}
           />
-          <div className="error">{errors.fullname}</div>
+
+          <div className="error">
+            {errors.fullname}
+          </div>
 
           <input
             type="text"
@@ -154,7 +188,10 @@ function Signin() {
             value={formData.email}
             onChange={handleChange}
           />
-          <div className="error">{errors.email}</div>
+
+          <div className="error">
+            {errors.email}
+          </div>
 
           <input
             type="password"
@@ -163,7 +200,10 @@ function Signin() {
             value={formData.password}
             onChange={handleChange}
           />
-          <div className="error">{errors.password}</div>
+
+          <div className="error">
+            {errors.password}
+          </div>
 
           <input
             type="password"
@@ -172,11 +212,15 @@ function Signin() {
             value={formData.confirmPassword}
             onChange={handleChange}
           />
+
           <div className="error">
             {errors.confirmPassword}
           </div>
 
-          <input type="submit" value="Signin" />
+          <input
+            type="submit"
+            value="Signup"
+          />
 
         </form>
 
@@ -185,7 +229,9 @@ function Signin() {
       <div className="signup-link">
         <p>
           Already have an account?{" "}
-          <Link to="/login">Login</Link>
+          <Link to="/login">
+            Login
+          </Link>
         </p>
       </div>
 

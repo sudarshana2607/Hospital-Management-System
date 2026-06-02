@@ -1,6 +1,86 @@
 import React from 'react';
+import { useState } from 'react';
 import { Link } from "react-router-dom";
 function Homepage() {
+  const [appointmentData, setAppointmentData] = useState({
+  fullname: "",
+  email: "",
+  phone: "",
+  department: "",
+  date: "",
+  time: "",
+  problem: "",
+});
+
+const handleChange = (e) => {
+  setAppointmentData({
+    ...appointmentData,
+    [e.target.name]: e.target.value,
+  });
+};
+
+const handleSubmit = (e) => {
+  e.preventDefault();
+
+  localStorage.setItem(
+    "appointmentData",
+    JSON.stringify(appointmentData)
+  );
+
+  sessionStorage.setItem(
+    "appointmentData",
+    JSON.stringify(appointmentData)
+  );
+
+  alert("Appointment Saved Successfully");
+
+  setAppointmentData({
+    fullname: "",
+    email: "",
+    phone: "",
+    department: "",
+    date: "",
+    time: "",
+    problem: "",
+  });
+};
+
+const [feedbackData, setFeedbackData] = useState({
+  name: "",
+  email: "",
+  rating: "",
+  feedback: "",
+});
+
+const handleFeedbackChange = (e) => {
+  setFeedbackData({
+    ...feedbackData,
+    [e.target.name]: e.target.value,
+  });
+};
+
+const handleFeedbackSubmit = (e) => {
+  e.preventDefault();
+
+  localStorage.setItem(
+    "feedbackData",
+    JSON.stringify(feedbackData)
+  );
+
+  sessionStorage.setItem(
+    "feedbackData",
+    JSON.stringify(feedbackData)
+  );
+
+  alert("Feedback Submitted Successfully");
+
+  setFeedbackData({
+    name: "",
+    email: "",
+    rating: "",
+    feedback: "",
+  });
+};
   return (
     <>
 
@@ -178,34 +258,95 @@ function Homepage() {
       </section>
 
       <section id="booking">
-        <h2 className="section-title">Book a Meeting</h2>
-        <div className="booking-container">
-          <form className="booking-form">
-            <input type="text" placeholder="Enter Full Name" required />
-            <input type="email" placeholder="Enter Email Address" required />
-            <input type="tel" placeholder="Enter Phone Number" required />
-            <select required>
-              <option value="">Select Department</option>
-              <option>Cardiology</option>
-              <option>Neurology</option>
-              <option>Pediatrics</option>
-              <option>Orthopedics</option>
-              <option>Dermatology</option>
-              <option>Gynecology</option>
-              <option>ENT</option>
-              <option>Radiology</option>
-              <option>Oncology</option>
-              <option>Psychiatry</option>
-              <option>Urology</option>
-              <option>General Medicine</option>
-            </select>
-            <input type="date" required />
-            <input type="time" required />
-            <textarea rows="5" placeholder="Describe Your Problem"></textarea>
-            <button type="submit">Book Appointment</button>
-          </form>
-        </div>
-      </section>
+  <h2 className="section-title">Book a Meeting</h2>
+
+  <div className="booking-container">
+
+    <form
+      className="booking-form"
+      onSubmit={handleSubmit}
+    >
+
+      <input
+        type="text"
+        name="fullname"
+        placeholder="Enter Full Name"
+        value={appointmentData.fullname}
+        onChange={handleChange}
+        required
+      />
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter Email Address"
+        value={appointmentData.email}
+        onChange={handleChange}
+        required
+      />
+
+      <input
+        type="tel"
+        name="phone"
+        placeholder="Enter Phone Number"
+        value={appointmentData.phone}
+        onChange={handleChange}
+        required
+      />
+
+      <select
+        name="department"
+        value={appointmentData.department}
+        onChange={handleChange}
+        required
+      >
+        <option value="">Select Department</option>
+        <option>Cardiology</option>
+        <option>Neurology</option>
+        <option>Pediatrics</option>
+        <option>Orthopedics</option>
+        <option>Dermatology</option>
+        <option>Gynecology</option>
+        <option>ENT</option>
+        <option>Radiology</option>
+        <option>Oncology</option>
+        <option>Psychiatry</option>
+        <option>Urology</option>
+        <option>General Medicine</option>
+      </select>
+
+      <input
+        type="date"
+        name="date"
+        value={appointmentData.date}
+        onChange={handleChange}
+        required
+      />
+
+      <input
+        type="time"
+        name="time"
+        value={appointmentData.time}
+        onChange={handleChange}
+        required
+      />
+
+      <textarea
+        rows="5"
+        name="problem"
+        placeholder="Describe Your Problem"
+        value={appointmentData.problem}
+        onChange={handleChange}
+      ></textarea>
+
+      <button type="submit">
+        Book Appointment
+      </button>
+
+    </form>
+
+  </div>
+</section>
 
       <section className="doctors-section">
         <h2 className="section-title">Our Specialists</h2>
@@ -256,23 +397,83 @@ function Homepage() {
       </section>
 
       <section className="feedback-section">
-        <h2 className="section-title">Patient Feedback</h2>
-        <div className="booking-container">
-          <form className="booking-form">
-            <input type="text" placeholder="Enter Name" />
-            <input type="email" placeholder="Enter Email" />
-            <select>
-              <option>Rate Our Service</option>
-              <option>Excellent</option>
-              <option>Good</option>
-              <option>Average</option>
-              <option>Poor</option>
-            </select>
-            <textarea rows="5" placeholder="Write Your Feedback"></textarea>
-            <button type="submit">Submit Feedback</button>
-          </form>
-        </div>
-      </section>
+
+  <h2 className="section-title">
+    Patient Feedback
+  </h2>
+
+  <div className="booking-container">
+
+    <form
+      className="booking-form"
+      onSubmit={handleFeedbackSubmit}
+    >
+
+      <input
+        type="text"
+        name="name"
+        placeholder="Enter Name"
+        value={feedbackData.name}
+        onChange={handleFeedbackChange}
+        required
+      />
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter Email"
+        value={feedbackData.email}
+        onChange={handleFeedbackChange}
+        required
+      />
+
+      <select
+        name="rating"
+        value={feedbackData.rating}
+        onChange={handleFeedbackChange}
+        required
+      >
+        <option value="">
+          Rate Our Service
+        </option>
+
+        <option value="Excellent">
+          Excellent
+        </option>
+
+        <option value = "Very Good">Very Good</option>
+
+        <option value="Good">
+          Good
+        </option>
+
+        <option value="Average">
+          Average
+        </option>
+
+        <option value="Poor">
+          Poor
+        </option>
+
+      </select>
+
+      <textarea
+        rows="5"
+        name="feedback"
+        placeholder="Write Your Feedback"
+        value={feedbackData.feedback}
+        onChange={handleFeedbackChange}
+      ></textarea>
+
+      <button type="submit">
+        Submit Feedback
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
 
       <section id="faq" className="faq-section">
         <h2 className="section-title">Frequently Asked Questions</h2>

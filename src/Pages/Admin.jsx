@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import "../Assets/Css/Admin.css";
 
 function Admin() {
-  //const [activePage, setActivePage] = useState("dashboard");
   const [activePage, setActivePage] = useState("home");
 
   const logout = () => {
@@ -18,30 +17,33 @@ function Admin() {
         </div>
 
         <ul>
-  <li>
-    <button onClick={() => setActivePage("home")}>
-      Home
-    </button>
-  </li>
+          <li>
+            <button onClick={() => setActivePage("home")}>
+              Home
+            </button>
+          </li>
 
-  <li>
-    <button onClick={() => setActivePage("profile")}>
-      Profile
-    </button>
-  </li>
+          <li>
+            <button onClick={() => setActivePage("profile")}>
+              Profile
+            </button>
+          </li>
 
-  <li>
-    <button onClick={() => setActivePage("notifications")}>
-      Notifications
-    </button>
-  </li>
+          <li>
+            <button onClick={() => setActivePage("notifications")}>
+              Notifications
+            </button>
+          </li>
 
-  <li>
-    <button onClick={logout} className="logout-btn">
-      Logout
-    </button>
-  </li>
-</ul>
+          <li>
+            <button
+              onClick={logout}
+              className="logout-btn"
+            >
+              Logout
+            </button>
+          </li>
+        </ul>
       </nav>
 
       {/* Main Container */}
@@ -52,71 +54,110 @@ function Admin() {
           <h2>Admin Panel</h2>
 
           <ul>
-            <li><button onClick={() => setActivePage("dashboard")}>Dashboard</button></li>
-            <li><button onClick={() => setActivePage("doctors")}>Manage Doctors</button></li>
-            <li><button onClick={() => setActivePage("staff")}>Manage Staff</button></li>
-            <li><button onClick={() => setActivePage("patients")}>Manage Patients</button></li>
-            <li><button onClick={() => setActivePage("appointments")}>Appointments</button></li>
-            <li><button onClick={() => setActivePage("billing")}>Billing</button></li>
-            <li><button onClick={() => setActivePage("departments")}>Departments</button></li>
-            <li><button onClick={() => setActivePage("reports")}>Reports</button></li>
-            <li><button onClick={() => setActivePage("settings")}>Settings</button></li>
+            <li>
+              <button onClick={() => setActivePage("dashboard")}>
+                Dashboard
+              </button>
+            </li>
+
+            <li>
+              <button onClick={() => setActivePage("doctors")}>
+                Manage Doctors
+              </button>
+            </li>
+
+            <li>
+              <button onClick={() => setActivePage("staff")}>
+                Manage Staff
+              </button>
+            </li>
+
+            <li>
+              <button onClick={() => setActivePage("patients")}>
+                Manage Patients
+              </button>
+            </li>
+
+            <li>
+              <button onClick={() => setActivePage("appointments")}>
+                Appointments
+              </button>
+            </li>
+
+            <li>
+              <button onClick={() => setActivePage("billing")}>
+                Billing
+              </button>
+            </li>
+
+            <li>
+              <button onClick={() => setActivePage("departments")}>
+                Departments
+              </button>
+            </li>
+
+            <li>
+              <button onClick={() => setActivePage("reports")}>
+                Reports
+              </button>
+            </li>
+
+            <li>
+              <button onClick={() => setActivePage("settings")}>
+                Settings
+              </button>
+            </li>
           </ul>
         </div>
 
         {/* Dashboard Content */}
         <div className="dashboard">
-            {activePage === "home" && (
-  <div className="table-section">
-    <h2>Welcome Admin</h2>
 
-    <p>
-      Welcome to MedCare Hospital Management System.
-      Use the sidebar to manage doctors, patients,
-      appointments, billing and reports.
-    </p>
+          {activePage === "home" && (
+            <div className="table-section">
+              <h2>Welcome Admin</h2>
 
-    <br />
+              <p>
+                Welcome to MedCare Hospital Management
+                System. Use the sidebar to manage doctors,
+                patients, appointments, billing and reports.
+              </p>
 
-    <h3>Quick Statistics</h3>
+              <h3>Quick Statistics</h3>
 
-    <ul>
-      <li>Total Doctors : 25</li>
-      <li>Total Patients : 140</li>
-      <li>Total Staff : 45</li>
-      <li>Total Revenue : ₹4,50,000</li>
-    </ul>
-  </div>
-)}
+              <ul>
+                <li>Total Doctors : 25</li>
+                <li>Total Patients : 140</li>
+                <li>Total Staff : 45</li>
+                <li>Total Revenue : ₹4,50,000</li>
+              </ul>
+            </div>
+          )}
 
-{activePage === "profile" && (
-  <div className="table-section">
+          {activePage === "profile" && (
+            <div className="table-section">
+              <h2>Admin Profile</h2>
 
-    <h2>Admin Profile</h2>
+              <p><strong>Name:</strong> Admin</p>
+              <p><strong>Email:</strong> admin@medcare.com</p>
+              <p><strong>Phone:</strong> +91 9876543210</p>
+              <p><strong>Role:</strong> Hospital Administrator</p>
+            </div>
+          )}
 
-    <p><strong>Name:</strong> Admin</p>
-    <p><strong>Email:</strong> admin@medcare.com</p>
-    <p><strong>Phone:</strong> +91 9876543210</p>
-    <p><strong>Role:</strong> Hospital Administrator</p>
+          {activePage === "notifications" && (
+            <div className="table-section">
+              <h2>Notifications</h2>
 
-  </div>
-)}
-
-{activePage === "notifications" && (
-  <div className="table-section">
-
-    <h2>Notifications</h2>
-
-    <ul>
-      <li>New patient registered.</li>
-      <li>Appointment booked for tomorrow.</li>
-      <li>Monthly revenue report generated.</li>
-      <li>Doctor leave request pending approval.</li>
-      <li>Pharmacy stock running low.</li>
-    </ul>
-
-  </div>
-)}
+              <ul>
+                <li>New patient registered.</li>
+                <li>Appointment booked for tomorrow.</li>
+                <li>Monthly revenue report generated.</li>
+                <li>Doctor leave request pending approval.</li>
+                <li>Pharmacy stock running low.</li>
+              </ul>
+            </div>
+          )}
 
           {activePage === "dashboard" && (
             <>
@@ -254,8 +295,8 @@ function Admin() {
               <p>Dermatology</p>
               <p>ENT</p>
               <p>Cardiology</p>
-              <p>Ontology</p>
-              <p>Gynocology</p>
+              <p>Oncology</p>
+              <p>Gynecology</p>
               <p>Neurology</p>
             </div>
           )}
@@ -263,6 +304,7 @@ function Admin() {
           {activePage === "reports" && (
             <div className="table-section">
               <h2>Reports</h2>
+
               <ul>
                 <li>Monthly Revenue Report</li>
                 <li>Doctor Performance Report</li>
@@ -275,6 +317,7 @@ function Admin() {
           {activePage === "settings" && (
             <div className="table-section">
               <h2>Settings</h2>
+
               <p>Hospital Name: MedCare</p>
               <p>Email: admin@medcare.com</p>
               <p>Phone: +91 9876543210</p>

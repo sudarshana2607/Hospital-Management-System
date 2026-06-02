@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import "../Assets/Css/Login.css";
-import { Link } from "react-router-dom";
-function Login() {
 
+function Login() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -14,24 +13,32 @@ function Login() {
     remember: false,
   });
 
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
+
   const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
-    const savedData = localStorage.getItem("loginData");
+    const localData = localStorage.getItem("loginData");
+    const sessionData = sessionStorage.getItem("loginData");
 
-    if (savedData) {
-      setFormData(JSON.parse(savedData));
+    if (localData) {
+      setFormData(JSON.parse(localData));
+    } else if (sessionData) {
+      setFormData(JSON.parse(sessionData));
     }
   }, []);
 
   const handleChange = (e) => {
     const { name, value, checked, type } = e.target;
 
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [name]: type === "checkbox" ? checked : value,
-    });
+    }));
   };
 
   const handleSubmit = (e) => {
@@ -43,13 +50,14 @@ function Login() {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const passwordPattern = /^(?=.*[A-Z])(?=.*[0-9]).{6,}$/;
 
-    if (!formData.username) {
+    if (!formData.username.trim()) {
       newErrors.username = "Username is required";
     } else if (!usernamePattern.test(formData.username)) {
-      newErrors.username = "Only letters allowed (3-20 characters)";
+      newErrors.username =
+        "Only letters allowed (3-20 characters)";
     }
 
-    if (!formData.email) {
+    if (!formData.email.trim()) {
       newErrors.email = "Email is required";
     } else if (!emailPattern.test(formData.email)) {
       newErrors.email = "Enter valid email address";
@@ -65,16 +73,21 @@ function Login() {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-
       localStorage.setItem(
         "loginData",
         JSON.stringify(formData)
       );
 
-      setSuccessMessage("Login Successful... Redirecting");
+      sessionStorage.setItem(
+        "loginData",
+        JSON.stringify(formData)
+      );
+
+      setSuccessMessage(
+        "Login Successful... Redirecting..."
+      );
 
       setTimeout(() => {
-
         switch (formData.role) {
           case "admin":
             navigate("/admin");
@@ -111,7 +124,6 @@ function Login() {
           default:
             navigate("/");
         }
-
       }, 1000);
     }
   };
@@ -123,7 +135,7 @@ function Login() {
         <h1>MedCare Login</h1>
 
         <img
-          src=""
+          src="/logo.png"
           alt="logo"
         />
       </div>
@@ -141,9 +153,15 @@ function Login() {
           <option value="patient">Patient</option>
           <option value="labstaff">Lab Staff</option>
           <option value="nurse">Nurse</option>
-          <option value="receptionstaff">Reception Staff</option>
-          <option value="billingstaff">Billing Staff</option>
-          <option value="pharmacystaff">Pharmacy Staff</option>
+          <option value="receptionstaff">
+            Reception Staff
+          </option>
+          <option value="billingstaff">
+            Billing Staff
+          </option>
+          <option value="pharmacystaff">
+            Pharmacy Staff
+          </option>
         </select>
       </div>
 
@@ -158,7 +176,10 @@ function Login() {
             value={formData.username}
             onChange={handleChange}
           />
-          <div className="error">{errors.username}</div>
+
+          <div className="error">
+            {errors.username}
+          </div>
 
           <input
             type="text"
@@ -167,7 +188,10 @@ function Login() {
             value={formData.email}
             onChange={handleChange}
           />
-          <div className="error">{errors.email}</div>
+
+          <div className="error">
+            {errors.email}
+          </div>
 
           <input
             type="password"
@@ -176,9 +200,15 @@ function Login() {
             value={formData.password}
             onChange={handleChange}
           />
-          <div className="error">{errors.password}</div>
 
-          <input type="submit" value="Login" />
+          <div className="error">
+            {errors.password}
+          </div>
+
+          <input
+            type="submit"
+            value="Login"
+          />
 
         </form>
 
@@ -193,7 +223,7 @@ function Login() {
             checked={formData.remember}
             onChange={handleChange}
           />
-          Remember me
+          Remember Me
         </label>
 
         <a href="/">Forgot Password?</a>
@@ -202,8 +232,11 @@ function Login() {
 
       <div className="signup-link">
         <p>
-    Don't have an account? <Link to="/signin">Signup</Link>
-  </p>
+          Don't have an account?{" "}
+          <Link to="/signin">
+            Signup
+          </Link>
+        </p>
       </div>
 
       <div className="success">
